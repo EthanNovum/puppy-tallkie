@@ -1,0 +1,14 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Local project identifier used by the Supabase CLI. The remote project is
+  // selected with `supabase link --project-ref <ref>`.
+  "project_id": "puppy-talkie",
+
+  "functions": {
+    "chat": {
+      // Keep JWT verification on. The function additionally verifies the user
+      // with supabase.auth.getUser() before touching any data.
+      "verify_jwt": true
+    }
+  }
+}

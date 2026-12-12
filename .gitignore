@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Local secrets — never commit real keys.
+.env
+.env.*
+supabase/.env
+supabase/.env.*
+
+# Keep the documented examples in git.
+!.env.example
+!supabase/.env.functions.example
+
+# Supabase CLI local state
+.supabase/
+supabase/.temp/

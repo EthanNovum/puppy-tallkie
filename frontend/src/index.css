@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 50% 96%;
+    --foreground: 250 24% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 250 24% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 24% 18%;
+    --primary: 22 90% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 60% 92%;
+    --secondary-foreground: 250 24% 18%;
+    --muted: 35 45% 94%;
+    --muted-foreground: 250 12% 45%;
+    --accent: 30 70% 90%;
+    --accent-foreground: 250 24% 18%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 30% 88%;
+    --input: 30 30% 88%;
+    --ring: 22 90% 60%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 250 35% 12%;
+    --foreground: 260 30% 92%;
+    --card: 250 32% 16%;
+    --card-foreground: 260 30% 92%;
+    --popover: 250 32% 16%;
+    --popover-foreground: 260 30% 92%;
+    --primary: 320 80% 68%;
+    --primary-foreground: 250 40% 10%;
+    --secondary: 250 30% 22%;
+    --secondary-foreground: 260 30% 92%;
+    --muted: 250 28% 20%;
+    --muted-foreground: 255 20% 68%;
+    --accent: 260 40% 28%;
+    --accent-foreground: 260 30% 92%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 26% 26%;
+    --input: 250 26% 26%;
+    --ring: 320 80% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  /* Chat bubble tail */
+  .bubble-tail-right {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .bubble-tail-left {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: hsl(var(--border));
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
