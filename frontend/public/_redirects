@@ -1,0 +1,3 @@
+# SPA fallback for manual Netlify deploys / `netlify deploy --dir=dist`.
+# This file is copied into dist/ by Vite.
+/*    /index.html   200

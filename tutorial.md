@@ -79,7 +79,7 @@ npx supabase --version
 当前 `app_cloud` 目录还不是 Git 仓库。建议把它单独初始化成一个仓库，不要把课程资料一起提交。
 
 ```bash
-cd beijing_camp_1212/Day2_webapp/puppy_talkie/output/app_cloud
+cd beijing_camp_1212/puppy_talkie/output/app_cloud
 
 git init
 git add .
@@ -546,13 +546,34 @@ npx netlify-cli deploy --prod --dir=dist
 - 本地 `.env.local` 在 `npm run build` 时生效；不要把 `.env.local` 提交到仓库。
 - 如果以后用 CI 自动构建，仍然要在 Netlify 后台配置 `VITE_*` 环境变量。
 
-### 8.3 方式 C：拖拽上传
+### 8.3 方式 C：Netlify Drop（拖拽 `dist`，不是 `frontend`）
 
-把 `frontend/dist` 拖到 Netlify 的 Deploy 页面也可以上线，但：
+**不要直接拖 `frontend/` 源码目录。** Netlify Drop 不会替你执行构建，它只会把拖进去的文件夹当成静态文件发布。`frontend/index.html` 里引用的是 `/src/main.tsx`，浏览器无法直接运行 TypeScript，页面会空白或报错。
 
-- 没有 Git 自动部署。
-- 环境变量/构建不可追溯。
-- 不建议作为长期方案。
+正确做法是先在本地构建，再拖构建产物：
+
+```bash
+cd frontend
+
+# 1. 准备构建时环境变量
+cp .env.example .env.local
+# 编辑 .env.local，填入 VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
+
+# 2. 安装依赖并构建
+npm ci
+npm run build
+
+# 3. 把 frontend/dist 拖到 Netlify Drop
+```
+
+说明：
+
+- Netlify Drop 上传的是 `frontend/dist`，不是 `frontend`。
+- `VITE_*` 环境变量在 `npm run build` 时写入产物；Netlify Drop 不会问你环境变量。
+- `frontend/public/_redirects` 会被 Vite 复制到 `dist/_redirects`，用于 SPA 刷新回退到 `index.html`。
+- 拖拽部署没有 Git 自动部署，后续改代码要重新构建、重新拖。
+- 部署完成后，记得把新的 Netlify 域名加入 Supabase Auth 的 Redirect URLs 和 `ALLOWED_ORIGINS`。
+- 长期使用仍推荐 8.1 的 GitHub 自动部署。
 
 ### 8.4 验证 SPA 路由
 
